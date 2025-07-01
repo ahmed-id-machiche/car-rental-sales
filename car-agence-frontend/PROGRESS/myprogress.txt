@@ -1,0 +1,232 @@
+ import React, { useEffect, useState } from "react";
+ import { Container, Row, Col, Input, Modal, ModalHeader, ModalBody } from "reactstrap";
+ import axios from "axios";
+ import axiosClient from "../Contextt/axiosClient";
+ import { useStateContext } from "../Contextt/ContexteProvide";
+ import Swal from "sweetalert2";
+ import ProfileDrawer from "../components/UI/ProfileDrawer";
+ import DataTable from "react-data-table-component";
+ import "../styles/profile.css";
+ import StripePaymentModal from "../Contextt/StripePaymentModal";
+
+ function Profile() {
+   const [rents, setRents] = useState([]);
+   const [filteredRents, setFilteredRents] = useState([]);
+   const [sells, setSells] = useState([]);
+   const [filteredSells, setFilteredSells] = useState([]);
+   const [cars, setCars] = useState([]);
+   const { user } = useStateContext();
+   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+   const [paymentInfo, setPaymentInfo] = useState({ amount: 0, id: null, type: "", firstname: "" });
+   const [editData, setEditData] = useState(null);
+   const [showEditModal, setShowEditModal] = useState(false);
+
+   const [rentCarFilter, setRentCarFilter] = useState("");
+   const [sellCarFilter, setSellCarFilter] = useState("");
+
+   useEffect(() => {
+     if (user?.id) {
+       axiosClient.get(`http://127.0.0.1:8000/api/my-rents/${user.id}`)
+         .then(({ data }) => { setRents(data); setFilteredRents(data); });
+
+       axiosClient.get(`http://127.0.0.1:8000/api/my-sells/${user.id}`)
+         .then(({ data }) => { setSells(data); setFilteredSells(data); });
+     }
+
+     axios.get("http://127.0.0.1:8000/api/cars")
+       .then(({ data }) => setCars(data.data));
+   }, [user]);
+
+   const filterRentData = () => {
+     const lower = rentCarFilter.toLowerCase();
+     const filtered = rents.filter(item => (
+       `${item.brand} ${item.model}`.toLowerCase().includes(lower)
+     ));
+     setFilteredRents(filtered);
+   };
+
+   const filterSellData = () => {
+     const lower = sellCarFilter.toLowerCase();
+     const filtered = sells.filter(item => (
+       `${item.brand} ${item.model}`.toLowerCase().includes(lower)
+     ));
+     setFilteredSells(filtered);
+   };
+
+   useEffect(() => { filterRentData(); }, [rentCarFilter, rents]);
+   useEffect(() => { filterSellData(); }, [sellCarFilter, sells]);
+
+   const handlePayment = (item, type) => {
+     setPaymentInfo({ amount: item.price, id: item.id, type, firstname: item.firstname });
+     setPaymentModalOpen(true);
+   };
+
+   const deleteRent = async (id) => {
+     Swal.fire({ title: "Êtes-vous sûr ?", icon: "warning", showCancelButton: true })
+       .then(async (result) => {
+         if (result.isConfirmed) {
+           await axiosClient.delete(`http://127.0.0.1:8000/api/rents/${id}`);
+           setRents(prev => prev.filter(r => r.id !== id));
+         }
+       });
+   };
+
+   const deleteSell = async (id) => {
+     Swal.fire({ title: "Êtes-vous sûr ?", icon: "warning", showCancelButton: true })
+       .then(async (result) => {
+         if (result.isConfirmed) {
+           await axiosClient.delete(`http://127.0.0.1:8000/api/sells/${id}`);
+           setSells(prev => prev.filter(s => s.id !== id));
+         }
+       });
+   };
+
+   const downloadRent = async (id) => {
+     const { data } = await axiosClient.get(`/rents/${id}/download-rent`, { responseType: "blob" });
+     const fileURL = window.URL.createObjectURL(new Blob([data], { type: "application/pdf" }));
+     window.open(fileURL);
+   };
+
+   const downloadSell = async (id) => {
+     const { data } = await axiosClient.get(`/api/sells/${id}/download-sell`, { responseType: "blob" });
+     const fileURL = window.URL.createObjectURL(new Blob([data], { type: "application/pdf" }));
+     window.open(fileURL);
+   };
+
+   const editRent = async (id) => {
+     const response = await axiosClient.get(`http://127.0.0.1:8000/api/my-rents/edit/${id}`);
+     setEditData(response.data);
+     setShowEditModal(true);
+   };
+
+   const saveEditedRent = async () => {
+     const id = editData.id;
+     const { data: updated } = await axiosClient.put(`http://127.0.0.1:8000/api/rents/${id}`, editData);
+     setRents(prev => prev.map(r => r.id === id ? updated : r));
+     setFilteredRents(prev => prev.map(r => r.id === id ? updated : r));
+     setShowEditModal(false);
+   };
+
+   const rentColumns = [
+     {
+       name: "Voiture",
+       selector: row => `${row.brand} ${row.model}`,
+       cell: row => (
+         <div className="d-flex align-items-center">
+           <img src={`http://localhost:8000/images/${row.img}`} alt="car" width="50" height="35" className="me-2 rounded" />
+           <span>{row.brand} {row.model}</span>
+         </div>
+       ),
+       sortable: true,
+     },
+     { name: "Prix", selector: row => `${row.price} MAD` },
+     { name: "Location", selector: row => row.rental_date },
+     { name: "Retour", selector: row => row.return_date },
+     {
+       name: "Actions",
+       cell: row => (
+         <div className="d-flex">
+           <button className="btn btn-success btn-sm me-1" onClick={() => handlePayment(row, "rent")}><i className="ri-bank-card-line"></i></button>
+           <button className="btn btn-primary btn-sm me-1" onClick={() => downloadRent(row.id)}><i className="ri-download-cloud-fill"></i></button>
+           <button className="btn btn-warning btn-sm me-1" onClick={() => editRent(row.id)}><i className="ri-edit-2-fill"></i></button>
+           <button className="btn btn-danger btn-sm" onClick={() => deleteRent(row.id)}><i className="ri-delete-bin-fill"></i></button>
+         </div>
+       )
+     },
+   ];
+
+   const sellColumns = [
+     {
+       name: "Voiture",
+       selector: row => `${row.brand} ${row.model}`,
+       cell: row => (
+         <div className="d-flex align-items-center">
+           <img src={`http://localhost:8000/images/${row.img}`} alt="car" width="50" height="35" className="me-2 rounded" />
+           <span>{row.brand} {row.model}</span>
+         </div>
+       ),
+       sortable: true,
+     },
+     { name: "Prix", selector: row => `${row.price} MAD` },
+     { name: "Achat", selector: row => row.purchase_date },
+     {
+       name: "Actions",
+       cell: row => (
+         <div className="d-flex">
+           <button className="btn btn-success btn-sm me-1" onClick={() => handlePayment(row, "sell")}><i className="ri-bank-card-line"></i></button>
+           <button className="btn btn-primary btn-sm me-1" onClick={() => downloadSell(row.id)}><i className="ri-download-cloud-fill"></i></button>
+           <button className="btn btn-danger btn-sm" onClick={() => deleteSell(row.id)}><i className="ri-delete-bin-fill"></i></button>
+         </div>
+       )
+     },
+   ];
+
+   return (
+     <Container fluid>
+       <Row className="mb-3">
+         <Col><h4>Locations de <span className="text-success">{user?.firstname}</span></h4></Col>
+         <Col className="text-end"><ProfileDrawer user={user} /></Col>
+       </Row>
+
+       <Row>
+         <Col md={6}>
+           <Input placeholder="Filtrer voitures..." value={rentCarFilter} onChange={e => setRentCarFilter(e.target.value)} className="mb-2" />
+           <DataTable
+             columns={rentColumns}
+             data={filteredRents}
+             dense
+             striped
+             noHeader
+             pagination
+             paginationPerPage={5}
+           />
+         </Col>
+
+         <Col md={6}>
+           <Input placeholder="Filtrer voitures..." value={sellCarFilter} onChange={e => setSellCarFilter(e.target.value)} className="mb-2" />
+           <DataTable
+             columns={sellColumns}
+             data={filteredSells}
+             dense
+             striped
+             noHeader
+             pagination
+             paginationPerPage={5}
+           />
+         </Col>
+       </Row>
+
+       <StripePaymentModal
+         isOpen={paymentModalOpen}
+         toggle={() => setPaymentModalOpen(false)}
+         amount={paymentInfo.amount}
+         itemId={paymentInfo.id}
+         type={paymentInfo.type}
+         firstname={paymentInfo.firstname}
+       />
+
+       <Modal isOpen={showEditModal} toggle={() => setShowEditModal(false)}>
+         <ModalHeader toggle={() => setShowEditModal(false)}>Modifier Location</ModalHeader>
+         <ModalBody>
+           {editData && (
+             <>
+               <div className="mb-3">
+                 <label>Date de location</label>
+                 <input type="date" className="form-control" value={editData.rental_date}
+                   onChange={(e) => setEditData({ ...editData, rental_date: e.target.value })} />
+               </div>
+               <div className="mb-3">
+                 <label>Date de retour</label>
+                 <input type="date" className="form-control" value={editData.return_date}
+                   onChange={(e) => setEditData({ ...editData, return_date: e.target.value })} />
+               </div>
+               <button className="btn btn-primary" onClick={saveEditedRent}>Enregistrer</button>
+             </>
+           )}
+         </ModalBody>
+       </Modal>
+     </Container>
+   );
+ }
+
+ export default Profile;

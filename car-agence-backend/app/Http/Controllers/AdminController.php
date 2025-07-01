@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Admin;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+
+class AdminController extends Controller
+{
+    // Admin signup
+    public function signup(Request $request)
+    {
+        $fields = $request->validate([
+            'username' => 'required|string|unique:admins,username',
+            'password' => 'required|string'
+        ]);
+
+        $admin = Admin::create([
+            'username' => $fields['username'],
+            'password' => bcrypt($fields['password'])
+        ]);
+
+        $token = $admin->createToken('myapptoken')->plainTextToken;
+
+        return response()->json([
+            'user' => $admin,
+            'admin_token' => $token
+        ], 201);
+    }
+
+    // Admin login
+    public function login(Request $request)
+    {
+        $fields = $request->validate([
+            'username' => 'required|string',
+            'password' => 'required|string'
+        ]);
+
+        $admin = Admin::where('username', $fields['username'])->first();
+
+        if (!$admin || !Hash::check($fields['password'], $admin->password)) {
+            return response()->json([
+                'message' => 'Incorrect username or password'
+            ], 401);
+        }
+
+        $token = $admin->createToken('adminToken')->plainTextToken;
+
+        return response()->json([
+            'user' => $admin,
+            'admin_token' => $token
+        ]);
+    }
+
+    // Admin logout
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Admin logged out'
+        ]);
+    }
+}

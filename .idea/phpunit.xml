@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PHPUnit">
+    <option name="directories">
+      <list>
+        <option value="$PROJECT_DIR$/car-agence/tests/Unit" />
+        <option value="$PROJECT_DIR$/car-agence/tests/Feature" />
+        <option value="$PROJECT_DIR$/your-project-name/tests/Unit" />
+        <option value="$PROJECT_DIR$/your-project-name/tests/Feature" />
+        <option value="$PROJECT_DIR$/car-agence-backend/tests/Unit" />
+        <option value="$PROJECT_DIR$/car-agence-backend/tests/Feature" />
+      </list>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,105 @@
+/* General Form Styling */
+.booking__form {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.booking__form input,
+.booking__form select,
+.booking__form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  color: #333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Input Focus Styling */
+.booking__form input:focus,
+.booking__form select:focus,
+.booking__form textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Label Styling */
+.booking__form label {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Card Details Toggle Styling */
+.card-details-toggle {
+  font-size: 1.1rem;
+  color: #007bff;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.card-details-toggle:hover {
+  color: #0056b3;
+}
+
+/* Card Details Form Styling */
+.card-details {
+  margin-top: 16px;
+  display: block;
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+}
+
+.card-details input {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  width: 100%;
+  color: #333;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Button Styling */
+button.btn {
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button.btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive Styling for Small Screens */
+@media only screen and (max-width: 768px) {
+  .booking__form input,
+  .booking__form select,
+  .booking__form textarea {
+    font-size: 0.9rem;
+  }
+
+  .card-details input {
+    font-size: 0.9rem;
+  }
+
+  button.btn {
+    font-size: 1rem;
+  }
+}

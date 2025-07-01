@@ -1,0 +1,100 @@
+/* dashboard.css */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-section {
+  min-height: 100vh;
+  background-color: #f4f5f7;
+  display: flex;
+  align-items: stretch;
+}
+
+.dashboard-container {
+  display: flex;
+  width: 100%;
+}
+
+.dashboard-sidebar {
+  width: 250px;
+  background-color: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 15px;
+}
+
+.dashboard-header h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.dashboard-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dashboard-menu li {
+  margin-bottom: 15px;
+}
+
+.dashboard-menu a {
+  text-decoration: none;
+  color: #d1d5db;
+  font-weight: 500;
+  padding: 10px 15px;
+  display: block;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-menu a:hover {
+  background-color: #374151;
+  color: white;
+}
+
+.dashboard-menu a.active {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+.dashboard-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #374151;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #dc2626;
+}
+
+.dashboard-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #ffffff;
+  overflow-y: auto;
+}
+
+.nav-link.active {
+  color: #0d6efd !important; /* Bootstrap primary blue */
+  background-color: #e7f1ff;
+  border-radius: 5px;
+}

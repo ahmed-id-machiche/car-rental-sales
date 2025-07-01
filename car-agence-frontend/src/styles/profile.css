@@ -1,0 +1,149 @@
+/* profile.css - Modern Table Styling */
+
+/* Main Table Container */
+.rental-table-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* Table Header */
+.rdt_Table {
+  border: none !important;
+}
+
+.rdt_TableHead {
+  background-color: transparent !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.rdt_TableHead .rdt_TableCol {
+  color: #6c757d !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 15px !important;
+  background-color: transparent !important;
+}
+
+/* Table Body */
+.rdt_TableBody {
+  background-color: transparent !important;
+}
+
+.rdt_TableRow {
+  border-bottom: 1px solid #f0f0f0 !important;
+  transition: background-color 0.2s ease;
+}
+
+.rdt_TableRow:hover {
+  background-color: #f8f9fa !important;
+}
+
+.rdt_TableCell {
+  padding: 15px !important;
+  color: #495057 !important;
+  font-size: 0.9rem;
+  vertical-align: middle !important;
+}
+
+/* Pagination */
+.rdt_Pagination {
+  border-top: 1px solid #e0e0e0 !important;
+  padding: 15px 0 0 0 !important;
+  margin-top: 15px !important;
+  color: #6c757d !important;
+  font-size: 0.85rem;
+}
+
+/* Filter Controls */
+.table-filter-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.filter-select {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  background-color: white;
+}
+
+.filter-date-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn-table-action {
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-download {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.btn-download:hover {
+  background-color: #dee2e6;
+}
+
+.btn-edit {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.btn-edit:hover {
+  background-color: #ffe8a1;
+}
+
+.btn-delete {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.btn-delete:hover {
+  background-color: #f1b0b7;
+}
+
+/* Status Badges */
+.badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge-active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-completed {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+/* Image Cells */
+.car-image-cell img {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}

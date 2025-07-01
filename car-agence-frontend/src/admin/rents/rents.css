@@ -1,0 +1,172 @@
+/* Container */
+.car-admin-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* DataTable */
+.car-admin-datatable {
+  border: none !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Table header */
+.car-admin-datatable .rdt_TableHead {
+  background-color: #f8f9fa !important;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+}
+
+/* Row hover + striping */
+.car-admin-datatable .rdt_TableRow:hover {
+  background-color: #f1f3f5 !important;
+  cursor: pointer;
+}
+
+.car-admin-datatable .rdt_TableRow:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Table cell */
+.car-admin-datatable .rdt_TableCell {
+  padding: 1rem !important;
+  font-size: 0.95rem;
+  color: #495057 !important;
+  vertical-align: middle !important;
+}
+
+/* Photo */
+.car-photo {
+  border-radius: 6px;
+  border: 1.5px solid #e9ecef;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.car-photo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Actions */
+.actions-cell {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+/* Buttons */
+.delete-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background-color: #fef2f2;
+  color: #c82333;
+  border: 1.5px solid #dc3545;
+}
+
+.delete-btn:hover {
+  background-color: #f8d7da;
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Success / Danger status (if needed) */
+.text-success {
+  color: #28a745 !important;
+  font-weight: 600;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+  font-weight: 600;
+}
+
+/* Search bar */
+.search-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 1rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+  border-color: #80bdff;
+}
+
+/* Spinner */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem;
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.spinner {
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .car-admin-datatable .rdt_TableCell {
+    padding: 0.6rem !important;
+    font-size: 0.9rem;
+  }
+
+  .actions-cell {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .delete-btn {
+    font-size: 1.2rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .search-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-input {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}

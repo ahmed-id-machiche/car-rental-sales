@@ -1,0 +1,14 @@
+.car__item-btn a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+}
+
+.car__item-btn a:hover {
+  color: #fff;
+
+}
+.car__btn-rent {
+  text-decoration-color: white;
+  color :white;
+}
