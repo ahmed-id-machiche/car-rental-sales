@@ -1,6 +1,7 @@
 import React from "react";
 import axiosClient from "../../Contextt/axiosClient";
 import "../rents/rents.css";
+import { IMAGE_BASE_URL } from "../../config";
 
 const RentItem = ({ rent }) => {
   const downloadRent = async (id, firstname) => {
@@ -23,7 +24,7 @@ const RentItem = ({ rent }) => {
       <td>
         <img
           className="rent-img"
-          src={`http://localhost:8000/images/${rent.img}`}
+          src={`${IMAGE_BASE_URL}/${rent.img}`}
           loading="lazy"
           alt="rent"
         />

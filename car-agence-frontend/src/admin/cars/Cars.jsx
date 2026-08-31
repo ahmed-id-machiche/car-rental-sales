@@ -18,7 +18,7 @@ const Cars = () => {
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const { data } = await axiosClient.get("http://127.0.0.1:8000/api/cars");
+        const { data } = await axiosClient.get("/cars");
         setCars(data.data);
       } catch (error) {
         console.error("Error fetching cars:", error);
@@ -40,7 +40,7 @@ const Cars = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await axiosClient.delete(`http://localhost:8000/api/cars/${id}`);
+          await axiosClient.delete(`/cars/${id}`);
           setCars(cars.filter((car) => car.id !== id));
           Swal.fire("Deleted!", "", "success");
         } catch (e) {

@@ -9,6 +9,7 @@ import {
 import { loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { API_BASE_URL } from "../config";
 
 // Stripe public key
 const stripePromise = loadStripe(
@@ -44,13 +45,13 @@ const CheckoutForm = ({ onClose, clientSecret, itemId, type }) => {
     if (result.error) {
       Swal.fire("Erreur", result.error.message, "error");
     } else if (result.paymentIntent?.status === "succeeded") {
-      await axios.post(`http://127.0.0.1:8000/api/payment-confirmation/${type}/${itemId}`);
+      await axios.post(`${API_BASE_URL}/payment-confirmation/${type}/${itemId}`);
       Swal.fire("Paiement réussi", "Votre reçu est prêt", "success");
 
       const pdfUrl =
         type === "rent"
-          ? `http://127.0.0.1:8000/api/rents/${itemId}/download-payment`
-          : `http://127.0.0.1:8000/api/sells/${itemId}/download-payment`;
+          ? `${API_BASE_URL}/rents/${itemId}/download-payment`
+          : `${API_BASE_URL}/sells/${itemId}/download-payment`;
 
       const response = await axios.get(pdfUrl, { responseType: "blob" });
       const fileURL = window.URL.createObjectURL(new Blob([response.data], { type: "application/pdf" }));
@@ -90,8 +91,8 @@ const StripePaymentModal = ({ isOpen, toggle, amount, itemId, type }) => {
       try {
         const url =
           type === "rent"
-            ? `http://127.0.0.1:8000/api/rents/${itemId}`
-            : `http://127.0.0.1:8000/api/sells/${itemId}`;
+            ? `${API_BASE_URL}/rents/${itemId}`
+            : `${API_BASE_URL}/sells/${itemId}`;
 
         const res = await axios.get(url);
         if (res.data.paid === true || res.data.paid === 1 || res.data.paid === "1") {
@@ -101,7 +102,7 @@ const StripePaymentModal = ({ isOpen, toggle, amount, itemId, type }) => {
           return;
         }
 
-        const response = await axios.post("http://127.0.0.1:8000/api/create-payment-intent", {
+        const response = await axios.post(`${API_BASE_URL}/create-payment-intent`, {
           amount: amount,
           type: type,
           id: itemId,

@@ -12,20 +12,17 @@ import axiosClient from '../Contextt/axiosClient';
 const Home = () => {
 
   const [cars, setCars] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
 
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const response = await axiosClient.get('http://127.0.0.1:8000/api/cars');
+        const response = await axiosClient.get('/cars');
         console.log("Fetched Cars:", response.data);
         setCars(response.data.data); // <-- use .data if needed
       } catch (err) {
         console.error("Error fetching cars:", err);
         setError("Failed to load cars");
-      } finally {
-        setLoading(false);
       }
     };
 

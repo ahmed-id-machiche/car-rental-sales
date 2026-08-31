@@ -2,6 +2,7 @@ import React from 'react';
 import { Col } from 'reactstrap';
 import {Link, useNavigate, useParams} from 'react-router-dom';
 import '../../styles/car-item.css';
+import { IMAGE_BASE_URL } from '../../config';
 
 const CarItem = (props) => {
   const {
@@ -32,7 +33,7 @@ const CarItem = (props) => {
       <div className="car__item" >
         <div className="car-img">
           <img
-            src={`http://127.0.0.1:8000/images/${img}`}
+            src={`${IMAGE_BASE_URL}/${img}`}
             alt={carName}
             className="w-100"
             loading="lazy"

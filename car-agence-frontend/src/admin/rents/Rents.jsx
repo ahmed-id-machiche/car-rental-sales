@@ -15,6 +15,8 @@ import { FaTrash, FaFilePdf } from "react-icons/fa";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../rents/rents.css";
 
+import { API_BASE_URL, IMAGE_BASE_URL } from "../../config";
+
 const Rents = () => {
   const [rents, setRents] = useState([]);
   const [users, setUsers] = useState([]);
@@ -29,8 +31,8 @@ const Rents = () => {
     const fetchData = async () => {
       try {
         const [{ data: rentsData }, { data: usersData }] = await Promise.all([
-          axiosClient.get("http://127.0.0.1:8000/api/rents"),
-          axiosClient.get("http://127.0.0.1:8000/api/users"),
+          axiosClient.get("/rents"),
+          axiosClient.get("/users"),
         ]);
         setRents(rentsData);
         setUsers(usersData);
@@ -45,7 +47,7 @@ const Rents = () => {
 
   const deleteRent = async (id) => {
     try {
-      await axiosClient.delete(`http://127.0.0.1:8000/api/rents/${id}`);
+      await axiosClient.delete(`/rents/${id}`);
       setRents((prev) => prev.filter((r) => r.id !== id));
     } catch (e) {
       console.error("La suppression a échoué :", e);
@@ -98,7 +100,7 @@ const Rents = () => {
     if (paymentFilter === "paid") params.append("paid", "true");
     else if (paymentFilter === "unpaid") params.append("paid", "false");
 
-    const url = `http://127.0.0.1:8000/api/rents/pdf?${params.toString()}`;
+    const url = `${API_BASE_URL}/rents/pdf?${params.toString()}`;
     window.open(url, "_blank");
   };
 
@@ -187,7 +189,7 @@ const Rents = () => {
               <td>{rent.id}</td>
               <td>
                 <Image
-                  src={`http://localhost:8000/images/${rent.img}`}
+                  src={`${IMAGE_BASE_URL}/${rent.img}`}
                   alt="Voiture"
                   width={80}
                   height={60}
@@ -260,7 +262,7 @@ const Rents = () => {
                   : "Non retournée"}
               </p>
               <Image
-                src={`http://localhost:8000/images/${selectedRent.img}`}
+                src={`${IMAGE_BASE_URL}/${selectedRent.img}`}
                 alt="Voiture"
                 fluid
                 rounded

@@ -6,6 +6,8 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 import { Button } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
+import { IMAGE_BASE_URL } from "../../config";
+
 const CarItemAdmin = ({ cars, setCars, deleteCar }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [editingCar, setEditingCar] = useState(null);
@@ -37,7 +39,7 @@ const CarItemAdmin = ({ cars, setCars, deleteCar }) => {
       }
 
       const { data } = await axiosClient.post(
-        `http://127.0.0.1:8000/api/cars/${updatedData.id}?_method=PUT`,
+        `/cars/${updatedData.id}?_method=PUT`,
         formData,
         { headers: { "Content-Type": "multipart/form-data" } }
       );
@@ -63,7 +65,7 @@ const CarItemAdmin = ({ cars, setCars, deleteCar }) => {
       cell: (row) => (
         <img
           className="car-photo"
-          src={`http://localhost:8000/images/${row.img}`}
+          src={`${IMAGE_BASE_URL}/${row.img}`}
           alt="Voiture"
           width={80}
           height={60}

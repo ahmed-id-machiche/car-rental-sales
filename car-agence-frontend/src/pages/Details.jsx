@@ -1,26 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import axiosClient from "../Contextt/axiosClient";
-import Swal from "sweetalert2";
 import { useStateContext } from '../Contextt/ContexteProvide';
 import { Container, Row, Col } from 'reactstrap';
 import Helmet from '../components/Helmet/Helmet';
+import { IMAGE_BASE_URL } from '../config';
 
 const Details = () => {
   const { carName, mode } = useParams();
-  const navigate = useNavigate();
   const { user, token } = useStateContext();
   const [carDetails, setCarDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-
-
   useEffect(() => {
     const fetchCarDetails = async () => {
       try {
-        const query = mode ? `?mode=${mode}` : '';
-        const response = await axiosClient.get(`http://127.0.0.1:8000/api/cars-by-name/${encodeURIComponent(carName)}`);
+        const response = await axiosClient.get(`/cars-by-name/${encodeURIComponent(carName)}`);
 
         setCarDetails(response.data);
       } catch (err) {
@@ -30,7 +26,7 @@ const Details = () => {
       }
     };
     fetchCarDetails();
-  }, [carName, token, user]);
+  }, [carName, mode, token, user]);
   if (loading) return <Container className="py-5 text-center"><h4>Chargement...</h4></Container>;
   if (error) return <Container className="py-5 text-center text-danger"><h4>{error}</h4></Container>;
   if (!carDetails) return <Container className="py-5 text-center"><h4>Voiture non trouvée</h4></Container>;
@@ -43,7 +39,7 @@ const Details = () => {
             <Col lg="6" className="mb-5 mb-lg-0">
               <div className="car__img-container">
                 <img
-                  src={carDetails?.img ? `http://127.0.0.1:8000/images/${carDetails?.img}` : "/default-car.jpg"}
+                  src={carDetails?.img ? `${IMAGE_BASE_URL}/${carDetails?.img}` : "/default-car.jpg"}
                   alt={carDetails.carName}
                   className="w-100 rounded"
                   onError={(e) => { e.target.src = "/default-car.jpg"; }}

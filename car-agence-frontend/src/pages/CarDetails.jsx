@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import axiosClient from "../Contextt/axiosClient";
 import Swal from "sweetalert2";
 import { useStateContext } from '../Contextt/ContexteProvide';
 import { Container, Row, Col } from 'reactstrap';
 import Helmet from '../components/Helmet/Helmet';
+import { IMAGE_BASE_URL } from '../config';
 
 const CarDetails = () => {
   const { carName, mode } = useParams();
@@ -24,9 +25,8 @@ const CarDetails = () => {
     setError(null);
     const fetchCarDetails = async () => {
       try {
-        const query = mode ? `?mode=${mode}` : '';
         const response = await axiosClient.get(
-          `http://127.0.0.1:8000/api/cars-by-name/${encodeURIComponent(carName)}`
+          `/cars-by-name/${encodeURIComponent(carName)}`
       );
         setCarDetails(response.data);
       } catch (err) {
@@ -36,7 +36,7 @@ const CarDetails = () => {
       }
     };
     fetchCarDetails();
-  }, [decodedName, mode, token, user]);
+  }, [carName, decodedName, mode, token, user]);
 
 
   if (loading) return <Container className="py-5 text-center"><h4>Chargement...</h4></Container>;
@@ -76,7 +76,7 @@ const CarDetails = () => {
 
     try {
       setSubmitting(true);
-      await axiosClient.post(`http://127.0.0.1:8000/api/rents`, formData);
+      await axiosClient.post(`/rents`, formData);
       Swal.fire({ icon: "success", title: "Location réussie", text: `Vous avez loué la voiture pour ${rentDays} jour(s).` });
       setTimeout(() => navigate('/profile'), 500);
     } catch (err) {
@@ -100,7 +100,7 @@ const CarDetails = () => {
 
     try {
       setSubmitting(true);
-      await axiosClient.post(`http://127.0.0.1:8000/api/sells`, formData);
+      await axiosClient.post(`/sells`, formData);
       Swal.fire({ icon: "success", title: "Achat réussi", text: `Vous avez acheté la voiture pour ${carDetails.price} MAD.` });
       setTimeout(() => navigate('/profile'), 600);
     } catch (error) {
@@ -120,7 +120,7 @@ const CarDetails = () => {
                 <img
                   src={
                     carDetails?.img
-                      ? `http://127.0.0.1:8000/images/${carDetails?.img}?v=${carDetails?.id}`
+                      ? `${IMAGE_BASE_URL}/${carDetails?.img}?v=${carDetails?.id}`
                       : "/default-car.jpg"
                   }
                   alt={carDetails.carName}

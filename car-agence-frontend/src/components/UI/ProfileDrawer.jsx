@@ -22,7 +22,7 @@ function ProfileDrawer({ user }) {
   const updateProfile = () => {
     const payload = { firstname, lastname, email, telephone };
     axiosClient
-      .put(`http://127.0.0.1:8000/api/users/${user.id}`, payload)
+      .put(`/users/${user.id}`, payload)
       .then(({ data }) => {
         showToast("We've updated your account for you.", "success", "Account updated.");
         setUser(data);

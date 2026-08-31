@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { IMAGE_BASE_URL } from '../../config';
 import React, { useEffect, useState, useMemo } from 'react';
 import DataTable from 'react-data-table-component';
 import {
@@ -257,7 +258,7 @@ export default function StatisticsPage() {
       selector: row => row.img,
       cell: row => (
         <img
-          src={`http://localhost:8000/images/${row.img}`}
+          src={`${IMAGE_BASE_URL}/${row.img}`}
           alt={row.carName}
           style={{ width: 60, height: 40, objectFit: 'cover', borderRadius: 4 }}
         />
@@ -331,7 +332,7 @@ export default function StatisticsPage() {
       selector: row => row.img,
       cell: row => (
         <img
-          src={`http://localhost:8000/images/${row.img}`}
+          src={`${IMAGE_BASE_URL}/${row.img}`}
           alt={row.car_name}
           style={{ width: 60, height: 40, objectFit: 'cover', borderRadius: 4 }}
         />

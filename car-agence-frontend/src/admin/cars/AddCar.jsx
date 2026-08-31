@@ -85,7 +85,7 @@ function AddCar({ isOpen, setIsOpen, cars, setCars }) {
 
     try {
       const { data } = await axiosClient.post(
-        "http://127.0.0.1:8000/api/cars",
+        "/cars",
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },

@@ -1,5 +1,6 @@
 import React from "react";
 import axiosClient from "../../Contextt/axiosClient";
+import { IMAGE_BASE_URL } from "../../config";
 import "../rents/rentitem.css"; // Reuse rent styles or create sells.css if you prefer
 
 const SellItem = ({ sell }) => {
@@ -23,7 +24,7 @@ const SellItem = ({ sell }) => {
       <td>
         <img
           className="rent-img"
-          src={`http://localhost:8000/images/${sell.img}`}
+          src={`${IMAGE_BASE_URL}/${sell.img}`}
           loading="lazy"
           alt="sell"
         />

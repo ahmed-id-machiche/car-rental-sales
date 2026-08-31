@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import StripePaymentModal from "../Contextt/StripePaymentModal";
 import { useNavigate, useLocation } from "react-router-dom";
 import "../styles/profile.css";
+import { IMAGE_BASE_URL } from '../config';
 
 function Profile() {
   const { user, setUser, token, setToken, adminToken, setAdminToken } = useStateContext();
@@ -55,11 +56,11 @@ function Profile() {
 
   useEffect(() => {
     if (user?.id) {
-      axiosClient.get(`http://127.0.0.1:8000/api/my-rents/${user.id}`)
+      axiosClient.get(`/my-rents/${user.id}`)
         .then(({ data }) => setRents(data))
         .catch(console.error);
 
-      axiosClient.get(`http://127.0.0.1:8000/api/my-sells/${user.id}`)
+      axiosClient.get(`/my-sells/${user.id}`)
         .then(({ data }) => setSells(data))
         .catch(console.error);
     }
@@ -86,7 +87,7 @@ function Profile() {
     });
 
     if (result.isConfirmed) {
-      await axiosClient.delete(`http://127.0.0.1:8000/api/rents/${id}`);
+      await axiosClient.delete(`/rents/${id}`);
       setRents((prev) => prev.filter((rent) => rent.id !== id));
       Swal.fire("Supprimé !", "", "success");
     }
@@ -103,7 +104,7 @@ function Profile() {
     });
 
     if (result.isConfirmed) {
-      await axiosClient.delete(`http://127.0.0.1:8000/api/sells/${id}`);
+      await axiosClient.delete(`/sells/${id}`);
       setSells((prev) => prev.filter((sell) => sell.id !== id));
       Swal.fire("Supprimé !", "", "success");
     }
@@ -112,7 +113,7 @@ function Profile() {
   const update = async (updated) => {
     try {
       const { data: updatedFromBackend } = await axiosClient.put(
-        `http://127.0.0.1:8000/api/rents/${updated.id}`, updated
+        `/rents/${updated.id}`, updated
       );
       const car = updatedFromBackend.cars;
       if (!car) return;
@@ -137,7 +138,7 @@ function Profile() {
 
   const editRent = async (id) => {
     try {
-      const { data } = await axiosClient.get(`http://127.0.0.1:8000/api/my-rents/edit/${id}`);
+      const { data } = await axiosClient.get(`/my-rents/edit/${id}`);
       setEditData(data);
       setShowEditModal(true);
     } catch {
@@ -216,7 +217,7 @@ function Profile() {
           <tr key={row.id}>
             <td>
               <img
-                src={`http://localhost:8000/images/${row.img}`}
+                src={`${IMAGE_BASE_URL}/${row.img}`}
                 alt="Voiture"
                 width={80}
                 height={60}
@@ -318,7 +319,7 @@ function Profile() {
           <tr key={row.id}>
             <td>
               <img
-                src={`http://localhost:8000/images/${row.img}`}
+                src={`${IMAGE_BASE_URL}/${row.img}`}
                 alt="Voiture"
                 width={80}
                 height={60}

@@ -15,7 +15,7 @@ const Users = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const { data } = await axiosClient.get("http://127.0.0.1:8000/api/users");
+        const { data } = await axiosClient.get("/users");
         setUsers(data);
         setFilteredUsers(data);
       } catch (error) {
@@ -43,7 +43,7 @@ const Users = () => {
     const confirmDelete = window.confirm("Are you sure you want to delete this user?");
     if (confirmDelete) {
       try {
-        await axiosClient.delete(`http://127.0.0.1:8000/api/users/${id}`);
+        await axiosClient.delete(`/users/${id}`);
         setUsers(users.filter((user) => user.id !== id));
         alert("User deleted successfully.");
       } catch (e) {

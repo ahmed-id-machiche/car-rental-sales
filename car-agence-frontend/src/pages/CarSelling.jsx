@@ -8,6 +8,7 @@ import axiosClient from "../Contextt/axiosClient";
 import { useStateContext } from "../Contextt/ContexteProvide";
 import '../styles/car-item.css';
 import '../styles/button.css';
+import { IMAGE_BASE_URL } from '../config';
 
 const CarSelling = () => {
   const [cars, setCars] = useState([]);
@@ -26,7 +27,7 @@ const CarSelling = () => {
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const { data } = await axiosClient.get('http://127.0.0.1:8000/api/cars');
+        const { data } = await axiosClient.get('/cars');
         let result = (data.data || []).filter(car => car.is_for_sale);
 
         // Apply passed filters
@@ -52,7 +53,7 @@ const CarSelling = () => {
     };
 
     fetchCars();
-  }, []);
+  }, [passedFilters]);
 
 
   const sortCars = (option, data = filteredCars) => {
@@ -173,7 +174,7 @@ const CarSelling = () => {
                     <div className="car__item">
                       <div className="car-img">
                         <img
-                          src={`http://127.0.0.1:8000/images/${img}`}
+                          src={`${IMAGE_BASE_URL}/${img}`}
                           alt={carName}
                           className="w-100"
                           loading="lazy"

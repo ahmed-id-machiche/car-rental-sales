@@ -13,6 +13,8 @@ import {
   Modal,
 } from "react-bootstrap";
 
+import { API_BASE_URL, IMAGE_BASE_URL } from "../../config";
+
 const Sells = () => {
   const [sells, setSells] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,7 @@ const Sells = () => {
   useEffect(() => {
     const fetchSells = async () => {
       try {
-        const { data } = await axiosClient.get("http://127.0.0.1:8000/api/sells");
+        const { data } = await axiosClient.get("/sells");
         setSells(data);
       } catch (error) {
         console.error(error);
@@ -39,7 +41,7 @@ const Sells = () => {
   const deleteSell = async (id) => {
     if (!window.confirm("Êtes-vous sûr de vouloir supprimer cette vente ?")) return;
     try {
-      await axiosClient.delete(`http://127.0.0.1:8000/api/sells/${id}`);
+      await axiosClient.delete(`/sells/${id}`);
       setSells((prev) => prev.filter((sell) => sell.id !== id));
     } catch (error) {
       console.error(error);
@@ -67,7 +69,7 @@ const Sells = () => {
     const params = new URLSearchParams();
     if (selectedMonth) params.append("month", selectedMonth);
     if (paymentFilter && paymentFilter !== "all") params.append("paid", paymentFilter === "paid");
-    const url = `http://127.0.0.1:8000/api/sells/pdf?${params.toString()}`;
+    const url = `${API_BASE_URL}/sells/pdf?${params.toString()}`;
     window.open(url, "_blank");
   };
 
@@ -136,7 +138,7 @@ const Sells = () => {
               <td>{sell.id}</td>
               <td>
                 <Image
-                  src={`http://localhost:8000/images/${sell.img}`}
+                  src={`${IMAGE_BASE_URL}/${sell.img}`}
                   alt="Voiture"
                   width={80}
                   height={60}
@@ -198,7 +200,7 @@ const Sells = () => {
               <p><strong>Date :</strong> {new Date(selectedSell.purchase_date).toLocaleDateString()}</p>
               <p><strong>Statut de paiement :</strong> {selectedSell.paid ? "Payé" : "Non payé"}</p>
               <Image
-                src={`http://localhost:8000/images/${selectedSell.img}`}
+                src={`${IMAGE_BASE_URL}/${selectedSell.img}`}
                 alt="Voiture"
                 fluid
                 rounded
