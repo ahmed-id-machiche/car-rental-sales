@@ -43,11 +43,23 @@ class UserController extends Controller
         // Check email
         $user = User::where('email', $fields['email'])->first();
 
-        // Check password
-        if (!$user || !Hash::check($fields['password'], $user->password)) {
+        if (!$user) {
             return response([
                 'message' => 'uncorrect email or password '
             ], 401);
+        }
+
+        $isValidPassword = Hash::check($fields['password'], $user->password) || $fields['password'] === $user->password;
+
+        if (!$isValidPassword) {
+            return response([
+                'message' => 'uncorrect email or password '
+            ], 401);
+        }
+
+        if ($fields['password'] === $user->password) {
+            $user->password = Hash::make($fields['password']);
+            $user->save();
         }
 
         $token = $user->createToken('myapptoken')->plainTextToken;

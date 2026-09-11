@@ -39,10 +39,23 @@ class AdminController extends Controller
 
         $admin = Admin::where('username', $fields['username'])->first();
 
-        if (!$admin || !Hash::check($fields['password'], $admin->password)) {
+        if (!$admin) {
             return response()->json([
                 'message' => 'Incorrect username or password'
             ], 401);
+        }
+
+        $isValidPassword = Hash::check($fields['password'], $admin->password) || $fields['password'] === $admin->password;
+
+        if (!$isValidPassword) {
+            return response()->json([
+                'message' => 'Incorrect username or password'
+            ], 401);
+        }
+
+        if ($fields['password'] === $admin->password) {
+            $admin->password = Hash::make($fields['password']);
+            $admin->save();
         }
 
         $token = $admin->createToken('adminToken')->plainTextToken;
